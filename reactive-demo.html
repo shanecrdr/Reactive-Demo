@@ -1,0 +1,45 @@
+<div class="card">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <input class="input" placeholder="Username" formControlName="username" />
+    @if (isInvalid('username')) {
+      <small class="error">Username: 4-12 chars (letters/numbers/_)</small>
+    }
+
+    <input class="input" type="email" placeholder="Email" formControlName="email" />
+    @if (isInvalid('email')) {
+      <small class="error">Enter a valid email</small>
+    }
+
+    <input class="input" type="password" placeholder="Password" formControlName="password" />
+    @if (isInvalid('password')) {
+      <small class="error">Password: 8+ with upper, lower, number</small>
+    }
+
+    <select class="input" formControlName="role">
+      @for (r of roles; track r) {
+        <option [value]="r">{{ r }}</option>
+      }
+    </select>
+
+    <div class="radio-group">
+      <label>Gender:</label>
+      <input type="radio" value="Male" formControlName="gender"> Male
+      <input type="radio" value="Female" formControlName="gender"> Female
+    </div>
+    @if (isInvalid('gender')) {
+      <small class="error">Please select a gender</small>
+    }
+
+    <div class="radio-group">
+      <label>Status:</label>
+      @for (s of statuses; track s) {
+        <input type="radio" [value]="s" formControlName="status"> {{ s }}
+      }
+    </div>
+
+    <textarea class="input" placeholder="Comments (Notes)" formControlName="comments"></textarea>
+
+    <button class="btn" type="submit" [disabled]="form.invalid">Submit</button>
+  </form>
+</div>
